@@ -69,7 +69,6 @@ public class FormValidationPage extends BasePage {
                 .acceptTerms();
     }
 
-    // --- Проверки ---
     public String getSuccessMessage() {
         return wait.until(ExpectedConditions.visibilityOfElementLocated(SUCCESS_MESSAGE))
                 .getText();
