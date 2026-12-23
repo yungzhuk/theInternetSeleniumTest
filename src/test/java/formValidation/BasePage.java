@@ -16,7 +16,9 @@ public abstract class BasePage {
     protected void fill(By locator, String text) {
         WebElement el = wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
         el.clear();
-        el.sendKeys(text);
+        if (text != null) {
+            el.sendKeys(text);
+        }
     }
 
     protected void click(By locator) {

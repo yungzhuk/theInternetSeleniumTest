@@ -9,11 +9,11 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 
 public class FormValidationPage extends BasePage {
 
-    private static final By USER_NAME = By.xpath("//input[@id='username']");
-    private static final By EMAIL = By.xpath("//input[@id='email']");
-    private static final By AGE = By.xpath("//input[@id='age']");
+    public static final By USERNAME = By.xpath("//input[@id='username']");
+    public static final By EMAIL = By.xpath("//input[@id='email']");
+    public static final By AGE = By.xpath("//input[@id='age']");
     public static final By WEBSITE = By.xpath("//input[@id='website']");
-    private static final By PASSWORD = By.xpath("//input[@id='password']");
+    public static final By PASSWORD = By.xpath("//input[@id='password']");
     private static final By BUTTON = By.xpath("//button[@class='button']");
 
     public static final By I_ACCEPT = By.xpath("//input[@id='terms']");
@@ -26,9 +26,8 @@ public class FormValidationPage extends BasePage {
         super(wait, driver);
     }
 
-    // --- Шаги ---
-    public FormValidationPage fillName(String name) {
-        fill(USER_NAME, name);
+    public FormValidationPage fillUsername(String username) {
+        fill(USERNAME, username);
         return this;
     }
 
@@ -62,7 +61,15 @@ public class FormValidationPage extends BasePage {
         return this;
     }
 
-    // --- Позитивная проверка: дождаться текста и вернуть его ---
+    public FormValidationPage fillValidExceptName(String email, String age, String website, String password) {
+        return fillEmail(email)
+                .fillAge(age)
+                .fillWebsite(website)
+                .fillPassword(password)
+                .acceptTerms();
+    }
+
+    // --- Проверки ---
     public String getSuccessMessage() {
         return wait.until(ExpectedConditions.visibilityOfElementLocated(SUCCESS_MESSAGE))
                 .getText();
